@@ -3,14 +3,15 @@ import java.util.Scanner;
 
 public class MainFilm {
     public static void main(String[] args) {
-        CatatFilm tracker = new CatatFilm("CatatFIlm Terbaru nih bos v2");
+        CatatFilm tracker = new CatatFilm("CatatFILM Pro");
         tracker.bukaSistem();
+        tracker.muatDataDariFile();
 
         Scanner scanner = new Scanner(System.in);
         boolean isRunning = true;
 
         System.out.println("=================================================");
-        System.out.println("       SELAMAT DATANG DI CATAT FILM        ");
+        System.out.println("          SELAMAT DATANG DI CatatFILM            ");
         System.out.println("=================================================");
 
         while (isRunning) {
@@ -19,9 +20,10 @@ public class MainFilm {
             System.out.println("2. Lihat Daftar Film");
             System.out.println("3. Cari Film");
             System.out.println("4. Manajemen Member");
-            System.out.println("5. Simulasi Nonton (Demo Association)");
-            System.out.println("6. Keluar");
-            System.out.print("Pilih menu (1-6): ");
+            System.out.println("5. Simulasi Nonton (Catat Log ke .txt)");
+            System.out.println("6. Baca Riwayat Log Transaksi (.txt)");
+            System.out.println("7. Simpan Data (.dat) & Keluar");
+            System.out.print("Pilih menu (1-7): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -88,7 +90,6 @@ public class MainFilm {
                             String id = scanner.nextLine();
                             System.out.print("Masukkan Nama Lengkap: ");
                             String nama = scanner.nextLine();
-                            // Agregasi: Pembuatan objek Member dilempar ke dalam sistem
                             tracker.tambahMember(new Member(id, nama));
                         } else if (menuA == 2) {
                             System.out.print("Masukkan ID yg dicari: ");
@@ -98,7 +99,7 @@ public class MainFilm {
                         }
                     }
                     case 5 -> {
-                        System.out.println("\n-- Simulasi Nonton (Asosiasi) --");
+                        System.out.println("\n-- Simulasi Nonton (Asosiasi & Log Teks) --");
                         System.out.print("Masukkan ID Member: ");
                         String inputId = scanner.nextLine();
                         
@@ -123,7 +124,12 @@ public class MainFilm {
                         }
                     }
                     case 6 -> {
-                        System.out.println("Terima kasih telah menggunakan Catat Film");
+                        tracker.bacaLogTransaksi();
+                    }
+                    case 7 -> {
+                        System.out.println("Menyimpan sesi ke penyimpanan lokal...");
+                        tracker.simpanDataKeFile();
+                        System.out.println("Terima kasih telah menggunakan CatatFILM!");
                         isRunning = false;
                     }
                     default -> System.out.println("Pilihan tidak valid.");
