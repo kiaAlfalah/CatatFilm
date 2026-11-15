@@ -1,5 +1,7 @@
+import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Scanner;
 
 public class CatatFilm {
     private String namaSistem;
@@ -72,4 +74,59 @@ public class CatatFilm {
     public Member getMember(String id) { return dataMember.get(id); }
     public Film getFilmInt(int index) { return daftarFilm.get(index); }
     public int getJumlahFilm() { return daftarFilm.size(); }
+
+    public void simpanDataKeFile() {
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream("data_catatfilm.dat");
+            ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
+            
+            mesinPembeku.writeObject(this.daftarFilm);
+            mesinPembeku.writeObject(this.dataMember);
+            
+            mesinPembeku.close();
+            System.out.println("-> [SYSTEM LOG] Seluruh data film & member berhasil disimpan (Serialization) ke Harddisk!");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public void muatDataDariFile() {
+        try {
+            File cekFile = new File("data_catatfilm.dat");
+            if (!cekFile.exists()) return;
+
+            FileInputStream fileMasuk = new FileInputStream(cekFile);
+            ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
+            
+            this.daftarFilm = (ArrayList<Film>) mesinPembangkit.readObject();
+            this.dataMember = (HashMap<String, Member>) mesinPembangkit.readObject();
+            
+            Film.totalFilmDibuat = this.daftarFilm.size();
+            
+            mesinPembangkit.close();
+            System.out.println("-> [SYSTEM LOG] Data sebelumnya berhasil dimuat ulang (Deserialization) dari penyimpanan!");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
+        }
+    }
+
+  
+    public void bacaLogTransaksi() {
+        System.out.println("\n--- Riwayat Log Nonton (File .txt) ---");
+        try {
+            File fileLog = new File("log_nonton.txt");
+            if (!fileLog.exists()) {
+                System.out.println("Belum ada catatan transaksi menonton.");
+                return;
+            }
+            Scanner mesinBaca = new Scanner(fileLog);
+            while (mesinBaca.hasNextLine()) {
+                System.out.println(mesinBaca.nextLine());
+            }
+            mesinBaca.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Gagal membuka file log: " + e.getMessage());
+        }
+    }
 }
