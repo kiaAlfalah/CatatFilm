@@ -6,7 +6,7 @@
 <BorderPane prefWidth="960" prefHeight="650"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="DashboardController">
+            fx:controller="com.mycompany.sistemfilm.controller.DashboardController">
 
     <fx:define>
         <ToggleGroup fx:id="tgJenisFilm"/>
@@ -218,7 +218,8 @@
         <HBox spacing="15" alignment="CENTER_LEFT"
               style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;">
             <padding><Insets top="8" right="15" bottom="8" left="15"/></padding>
-            <Label fx:id="lblStatusBar" text="Siap digunakan." style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            <Label fx:id="lblStatusBar" text="Siap digunakan. Tekan Ctrl+S kapan saja untuk menyimpan data."
+                   style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="lblStatistik" text="Film: 0 | Member: 0"
                    style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>

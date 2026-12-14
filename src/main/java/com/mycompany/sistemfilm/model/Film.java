@@ -1,13 +1,22 @@
+package com.mycompany.sistemfilm.model;
+
 import java.io.Serializable;
 import java.time.LocalDate;
 
+/**
+ * Kelas abstrak induk yang merepresentasikan entitas dasar film dalam sistem.
+ *
+ * @author Ghulaman Zakia Al Falah
+ * @version 2.0
+ */
 public abstract class Film implements Serializable {
     private static final long serialVersionUID = 1L;
-    private String judul;
-    private String sutradara;
-    private int tahunRilis;
+    public static final int TAHUN_RILIS_MINIMAL = 1888;
+    public static final int TAHUN_RILIS_MAKSIMAL = 2026;
 
-    // Metadata tambahan Form Input Pertemuan 14
+    private final String judul;
+    private final String sutradara;
+    private int tahunRilis;
     private String genre = "Umum";
     private LocalDate tanggalCatat = LocalDate.now();
     private String catatan = "-";
@@ -16,11 +25,14 @@ public abstract class Film implements Serializable {
     public static int totalFilmDibuat = 0;
 
     public Film(String judul, String sutradara, int tahunRilis) throws InvalidFilmException {
-        if (judul == null || judul.trim().isEmpty()) {
+        if (judul == null || judul.isBlank()) {
             throw new InvalidFilmException("Judul film tidak boleh kosong!");
         }
-        this.judul = judul;
-        this.sutradara = sutradara;
+        if (sutradara == null || sutradara.isBlank()) {
+            throw new InvalidFilmException("Nama sutradara tidak boleh kosong!");
+        }
+        this.judul = judul.trim();
+        this.sutradara = sutradara.trim();
         setTahunRilis(tahunRilis);
         totalFilmDibuat++;
     }
@@ -30,8 +42,9 @@ public abstract class Film implements Serializable {
     public int getTahunRilis() { return tahunRilis; }
 
     public void setTahunRilis(int tahunRilis) throws InvalidFilmException {
-        if (tahunRilis < 1888 || tahunRilis > 2026) {
-            throw new InvalidFilmException("Tahun rilis harus berada di antara 1888 dan 2026!");
+        if (tahunRilis < TAHUN_RILIS_MINIMAL || tahunRilis > TAHUN_RILIS_MAKSIMAL) {
+            throw new InvalidFilmException("Tahun rilis harus antara "
+                    + TAHUN_RILIS_MINIMAL + " dan " + TAHUN_RILIS_MAKSIMAL + "!");
         }
         this.tahunRilis = tahunRilis;
     }
@@ -48,10 +61,6 @@ public abstract class Film implements Serializable {
     public boolean isFavorit() { return favorit; }
     public void setFavorit(boolean favorit) { this.favorit = favorit; }
 
-    public void tampilkanInfo() {
-        System.out.printf("Judul: %-20s | Sutradara: %-15s | Tahun: %d%n", judul, sutradara, tahunRilis);
-    }
-
     public String getInfoTeks() {
         return String.format("Judul: %s | Sutradara: %s | Tahun: %d", judul, sutradara, tahunRilis);
     }
@@ -66,6 +75,5 @@ public abstract class Film implements Serializable {
                 + "\nCatatan/Ulasan: " + getCatatan();
     }
 
-    public void caraNonton() { System.out.println("Menonton film secara umum."); }
     public abstract void tampilkanSyaratNonton();
 }

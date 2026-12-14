@@ -1,3 +1,5 @@
+package com.mycompany.sistemfilm.view;
+
 import java.util.List;
 import java.util.Optional;
 import javafx.scene.control.*;
@@ -5,12 +7,16 @@ import javafx.scene.control.Alert.AlertType;
 
 public class DialogHelper {
 
-    public static void showAlert(AlertType tipe, String judul, String header, String pesan) {
+    private static Alert buatAlert(AlertType tipe, String judul, String header, String pesan) {
         Alert alert = new Alert(tipe);
         alert.setTitle(judul);
         alert.setHeaderText(header);
         alert.setContentText(pesan);
-        alert.showAndWait();
+        return alert;
+    }
+
+    public static void showAlert(AlertType tipe, String judul, String header, String pesan) {
+        buatAlert(tipe, judul, header, pesan).showAndWait();
     }
 
     public static void showAlert(AlertType tipe, String judul, String pesan) {
@@ -18,12 +24,9 @@ public class DialogHelper {
     }
 
     public static boolean showConfirm(String judul, String header, String pesan) {
-        Alert konfirmasi = new Alert(AlertType.CONFIRMATION);
-        konfirmasi.setTitle(judul);
-        konfirmasi.setHeaderText(header);
-        konfirmasi.setContentText(pesan);
-        Optional<ButtonType> hasil = konfirmasi.showAndWait();
-        return hasil.isPresent() && hasil.get() == ButtonType.OK;
+        return buatAlert(AlertType.CONFIRMATION, judul, header, pesan)
+                .showAndWait()
+                .orElse(ButtonType.CANCEL) == ButtonType.OK;
     }
 
     public static Optional<String> showTextInput(String judul, String header, String prompt, String nilaiDefault) {
