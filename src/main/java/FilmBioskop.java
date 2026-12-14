@@ -1,9 +1,9 @@
-public class FilmBioskop extends Film implements DapatDinilai {
+public class FilmBioskop extends Film {
     private int hargaTiket;
     private String studio;
 
     public FilmBioskop(String judul, String sutradara, int tahunRilis, int hargaTiket, String studio) throws InvalidFilmException {
-        super(judul, sutradara, tahunRilis); 
+        super(judul, sutradara, tahunRilis);
         this.hargaTiket = hargaTiket;
         this.studio = studio;
     }
@@ -16,22 +16,24 @@ public class FilmBioskop extends Film implements DapatDinilai {
 
     @Override
     public void tampilkanInfo() {
-        System.out.printf("[Bioskop]   Judul: %-15s | Sutradara: %-10s | Tahun: %d | Tiket: Rp%d | Studio: %s%n", 
-                getJudul(), getSutradara(), getTahunRilis(), this.hargaTiket, this.studio);
+        System.out.printf("[Bioskop] Judul: %-15s | Sutradara: %-12s | Tahun: %d | Studio: %s | Tiket: Rp%d%n",
+                getJudul(), getSutradara(), getTahunRilis(), this.studio, this.hargaTiket);
     }
 
     @Override
     public void caraNonton() {
-        System.out.println("-> Cara Nonton: Beli tiket, datang ke bioskop, dan masuk ke studio.");
+        System.out.println("-> Cara Nonton: Datang ke bioskop pada " + this.studio + " sesuai jadwal tiket.");
     }
 
     @Override
     public void tampilkanSyaratNonton() {
-        System.out.println("-> Syarat Nonton: Harus datang ke bioskop sesuai jam tayang dan membawa tiket fisik/e-ticket.");
+        System.out.println("-> Syarat Nonton: Wajib memiliki tiket fisik atau e-ticket studio " + this.studio + ".");
     }
 
+    // Method Helper GUI JavaFX (Modul 13)
     @Override
-    public void beriRating(int bintang) {
-        System.out.println("-> [RATING BIOSKOP] Pengunjung memberi rating film ini " + bintang + "/5 bintang.");
+    public String getInfoTeks() {
+        return String.format("[Bioskop] %s | Sutradara: %s | Tahun: %d | Studio: %s | Tiket: Rp%d",
+                getJudul(), getSutradara(), getTahunRilis(), this.studio, this.hargaTiket);
     }
 }

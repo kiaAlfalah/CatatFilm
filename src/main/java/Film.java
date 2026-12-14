@@ -1,11 +1,11 @@
 import java.io.Serializable;
-        
+
 public abstract class Film implements Serializable {
-    private static final long serialVersionUID =1L;
+    private static final long serialVersionUID = 1L;
     private String judul;
     private String sutradara;
     private int tahunRilis;
-    
+
     public static int totalFilmDibuat = 0;
 
     public Film(String judul, String sutradara, int tahunRilis) throws InvalidFilmException {
@@ -14,7 +14,7 @@ public abstract class Film implements Serializable {
         }
         this.judul = judul;
         this.sutradara = sutradara;
-        setTahunRilis(tahunRilis); 
+        setTahunRilis(tahunRilis);
         totalFilmDibuat++;
     }
 
@@ -25,9 +25,9 @@ public abstract class Film implements Serializable {
     public void setSutradara(String sutradara) { this.sutradara = sutradara; }
 
     public int getTahunRilis() { return this.tahunRilis; }
-    
+
     public void setTahunRilis(int tahunRilis) throws InvalidFilmException {
-        if (tahunRilis < 1800) { 
+        if (tahunRilis < 1800) {
             throw new InvalidFilmException("GAGAL: Tahun rilis tidak valid! Harus di atas tahun 1800.");
         }
         this.tahunRilis = tahunRilis;
@@ -42,4 +42,10 @@ public abstract class Film implements Serializable {
     }
 
     public abstract void tampilkanSyaratNonton();
+
+    // Method Helper GUI JavaFX (Modul 13)
+    public String getInfoTeks() {
+        return String.format("Judul: %s | Sutradara: %s | Tahun: %d",
+                this.judul, this.sutradara, this.tahunRilis);
+    }
 }
